@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Profissional em até 24h</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET E CONFIGURAÇÕES GLOBAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #020617; /* Fundo escuro premium */
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* CONTAINER DO BANNER */
+        .banner-container {
+            width: 100%;
+            max-width: 430px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* 1. SEÇÃO DO GRÁFICO HOLOGRÁFICO EM CSS (Substitui a figura em falta) */
+        .graphic-container {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            background: radial-gradient(circle at center, #0f2b48 0%, #020617 100%);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 30px rgba(0, 242, 254, 0.1);
+        }
+
+        /* Elementos que simulam o notebook/dashboard da imagem */
+        .hologram-display {
+            width: 70%;
+            height: 60%;
+            border: 2px solid #00f2fe;
+            border-radius: 8px;
+            position: relative;
+            background: rgba(0, 242, 254, 0.03);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 15px;
+        }
+
+        .hologram-line {
+            height: 6px;
+            background: rgba(0, 242, 254, 0.4);
+            border-radius: 4px;
+        }
+        .hologram-line.short { width: 40%; }
+        .hologram-line.mid { width: 75%; }
+
+        .hologram-circle {
+            width: 40px;
+            height: 40px;
+            border: 3px dashed #00f2fe;
+            border-radius: 50%;
+            align-self: center;
+            animation: rotate 8s linear infinite;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981; 
+            border-radius: 50%;
+            box-shadow: 0 0 12px #10b981;
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* 2. GRID DE MÉTRICAS */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 14px 5px;
+            border-radius: 10px;
+        }
+
+        .metric-card h3 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .metric-card p {
+            font-size: 9px;
+            color: #94a3b8;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* 3. HEADLINES (CORRIGIDO PARA "ESTA") */
+        .info-badge {
+            background: rgba(6, 182, 212, 0.06);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #22d3ee; 
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: 0.5px;
+        }
+
+        .neon-highlight {
+            color: #00f2fe;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .main-text {
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 18px 0 32px 0;
+            color: #94a3b8;
+            padding: 0 8px;
+        }
+
+        /* 4. LISTA DE BENEFÍCIOS */
+        .benefits-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+            margin-bottom: 38px;
+            padding-left: 6px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .icon-box {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #10b981;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .benefit-text h4 {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .benefit-text p {
+            color: #94a3b8;
+            font-size: 12.5px;
+            margin-top: 2px;
+        }
+
+        /* 5. BOTÃO CTA E FOOTER */
+        .cta-section {
+            width: 100%;
+        }
+
+        .btn-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: linear-gradient(90deg, #00f2fe, #0072ff);
+            color: #020617;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 114, 255, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 242, 254, 0.5);
+        }
+
+        .footer-phone {
+            font-size: 10px;
+            color: #3b82f6;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 18px;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.4; }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="banner-container">
+        
+        <section class="graphic-container">
+            <div class="hologram-display">
+                <div class="hologram-line mid"></div>
+                <div class="hologram-circle"></div>
+                <div class="hologram-line short"></div>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span> CONSULTAS ATIVAS AGORA
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <h3>+120</h3>
+                <p>SITES NO AR</p>
+            </div>
+            <div class="metric-card">
+                <h3>&lt; 24h</h3>
+                <p>TEMPO MÉDIO</p>
+            </div>
+            <div class="metric-card">
+                <h3>100%</h3>
+                <p>APROVADO</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="info-badge">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> O SEU SITE PROFISSIONAL PUBLICADO AINDA ESTA SEMANA
+            </div>
+            <h1>SITE PROFISSIONAL <span class="neon-highlight">EM ATÉ 24H</span></h1>
+            <p class="main-text">
+                Seu negócio com aparência premium e mais clientes online. Atraia novos leads, passe mais autoridade e impulsione suas vendas pelo WhatsApp de forma imediata.
+            </p>
+        </section>
+
+        <section class="benefits-list">
+            <div class="benefit-item">
+                <div class="icon-box"><i class="fa-solid fa-check"></i></div>
+                <div class="benefit-text">
+                    <h4>Design moderno</h4>
+                    <p>Estética futurista e limpa</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="icon-box"><i class="fa-solid fa-check"></i></div>
+                <div class="benefit-text">
+                    <h4>Atendimento imediato</h4>
+                    <p>Suporte humanizado</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="icon-box"><i class="fa-solid fa-check"></i></div>
+                <div class="benefit-text">
+                    <h4>Entrega rápida</h4>
+                    <p>No ar em 24h úteis</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="icon-box"><i class="fa-solid fa-check"></i></div>
+                <div class="benefit-text">
+                    <h4>Pague depois de pronto</h4>
+                    <p>100% de segurança</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <a href="https://wa.me/5583991713023?text=Olá!%20Tenho%20interesse%20no%20site%20profissional%20em%2024h." target="_blank" class="btn-cta">
+                <i class="fa-solid fa-comment"></i> QUERO MEU SITE
+            </a>
+            <p class="footer-phone">CONTATO IMEDIATO PELO WHATSAPP: 83 99171-3023</p>
+        </section>
+
+    </main>
+
+</body>
+</html>
